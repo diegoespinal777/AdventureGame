@@ -17,8 +17,14 @@ public class Program
 		entrance.Connect(EAST, gallery);
 		gallery.Connect(NORTH, archive);
 
+		Room readingRoom = new Room("Reading Room", "A small reading room with a cold fireplace.");
+		archive.Connect(WEST, readingRoom);
+
 		Room storage = new Room("Storage", "A small storeroom with stacked wooden crates.");
 		gallery.Connect(EAST, storage);
+
+		Room armory = new Room("Armory", "A narrow armory with empty weapon racks.");
+		storage.Connect(EAST, armory);
 
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
@@ -39,6 +45,12 @@ public class Program
 
 		archive.PlaceItem(ironKey);
 		gallery.AttachDoor(EAST, ironDoor);
+
+		Door woodenDoor = new Door("Wooden Door");
+		storage.AttachDoor(EAST, woodenDoor);
+
+		Item rustyShield = new Item("Rusty Shield", "A dented shield covered in rust.");
+		armory.PlaceItem(rustyShield);
 
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceInteractable(lever);
@@ -72,13 +84,14 @@ public class Program
 			new InventoryCommand(),
 			new UseCommand(),
 			new OpenCommand(),
-			new InteractCommand()
+			new InteractCommand(),
+			new MapCommand()
 		};
 
 		Console.WriteLine("Adventure Game — Treasure and Victory");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
+			$"{INTERACT} <object name>, {MAP}, {INVENTORY}, {QUIT}.");
 
 		Program.ShowRoom(player);
 
@@ -91,7 +104,7 @@ public class Program
 			{
 				Console.WriteLine($"Enter {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {MAP}, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 
@@ -117,7 +130,7 @@ public class Program
 			{
 				Console.WriteLine($"Unknown command. Use {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 					$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
-					$"{INTERACT} <object name>, {INVENTORY}, or {QUIT}.");
+					$"{INTERACT} <object name>, {MAP}, {INVENTORY}, or {QUIT}.");
 				continue;
 			}
 

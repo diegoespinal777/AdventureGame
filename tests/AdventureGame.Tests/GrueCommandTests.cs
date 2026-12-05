@@ -457,4 +457,50 @@ public class GrueCommandTests
 		Assert.DoesNotContain("A Grue devours you.", malformed);
 		Assert.Contains("You leave the dungeon.", malformed);
 	}
+
+	[Fact]
+	public void WoodenDoor_UnlockedClosedDoorOpensWithoutKey()
+	{
+		string output = Play(
+			"GO EAST", "TAKE LAMP", "USE LAMP", "GO NORTH", "TAKE IRON KEY",
+			"GO SOUTH", "OPEN IRON DOOR", "GO EAST", "GO EAST", "OPEN WOODEN DOOR",
+			"GO EAST", "TAKE RUSTY SHIELD", "GO WEST", "OPEN WOODEN DOOR", "QUIT");
+
+		int blocked = output.IndexOf("The Wooden Door is closed. You cannot pass.", StringComparison.Ordinal);
+		int opened = output.IndexOf("You open the Wooden Door.", StringComparison.Ordinal);
+		int entered = output.IndexOf("You move EAST to Armory.", StringComparison.Ordinal);
+		int returned = output.IndexOf("You move WEST to Storage.", StringComparison.Ordinal);
+		int alreadyOpen = output.IndexOf("The Wooden Door is already open.", StringComparison.Ordinal);
+
+		Assert.True(blocked >= 0);
+		Assert.True(opened > blocked);
+		Assert.True(entered > opened);
+		Assert.True(returned > entered);
+		Assert.True(alreadyOpen > returned);
+		Assert.Contains("You take the Rusty Shield.", output);
+		Assert.DoesNotContain("A Grue devours you.", output);
+	}
+
+	[Fact]
+	public void Map_ShowsExploredDungeonAndFollowsGrueRules()
+	{
+		string lit = Play("GO EAST", "MAP", "MAP EXTRA", "QUIT");
+		Assert.Contains("Dungeon Map:", lit);
+		Assert.Contains("[Entrance]---*Gallery*", lit);
+		Assert.Contains("MAP takes no arguments.", lit);
+		Assert.Contains("You leave the dungeon.", lit);
+
+		string dark = Play("GO EAST", "GO NORTH", "MAP", "QUIT");
+		Assert.Contains("A Grue devours you.", dark);
+		Assert.DoesNotContain("Dungeon Map:", dark);
+	}
+
+	[Fact]
+	public void Grue_AvailableExitOtherThanEntryRouteIsFatal()
+	{
+		string output = Play("GO EAST", "GO NORTH", "GO WEST", "QUIT");
+		Assert.Contains("A Grue devours you.", output);
+		Assert.DoesNotContain("You move WEST to Reading Room.", output);
+		Assert.DoesNotContain("You leave the dungeon.", output);
+	}
 }

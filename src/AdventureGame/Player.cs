@@ -10,12 +10,19 @@ public class Player
 	public bool IsDefeated => Health == PlayerHealth.Defeated;
 
 	private readonly List<Item> _inventory = new List<Item>();
+	private readonly List<Room> _visitedRooms = new List<Room>();
 
 	public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
 
 	public Player(Room startingRoom)
 	{
 		CurrentRoom = startingRoom ?? throw new ArgumentNullException(nameof(startingRoom));
+		_visitedRooms.Add(startingRoom);
+	}
+
+	public bool HasVisited(Room room)
+	{
+		return _visitedRooms.Exists(visited => ReferenceEquals(visited, room));
 	}
 
 	public void Defeat()
@@ -78,6 +85,12 @@ public class Player
 		};
 
 		CurrentRoom = destination;
+
+		if (!HasVisited(destination))
+		{
+			_visitedRooms.Add(destination);
+		}
+
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;
 	}

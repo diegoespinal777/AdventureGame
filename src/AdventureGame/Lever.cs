@@ -2,7 +2,7 @@ using System;
 
 namespace AdventureGame;
 
-public class Lever
+public class Lever : IInteractable
 {
 	public string Name { get; }
 	public Room Source { get; }
@@ -30,6 +30,13 @@ public class Lever
 		Source = source;
 		Destination = destination;
 		Direction = direction;
+	}
+
+	public string Status => IsActivated ? "activated" : "inactive";
+
+	public bool TryInteract(out string message)
+	{
+		return TryActivate(out message);
 	}
 
 	public bool TryActivate(out string message)

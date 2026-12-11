@@ -13,12 +13,14 @@ Bonus feature: a `MAP` command that draws the explored part of the dungeon.
 
 ## Clone, restore, build, test, and run
 
+```cmd
 git clone https://github.com/diegoespinal777/AdventureGame.git
 cd AdventureGame
 dotnet restore
 dotnet build
 dotnet test
 dotnet run --project src/AdventureGame
+```
 
 The same build and test steps run automatically on every push through GitHub Actions
 (`.github/workflows/dotnet.yml`).

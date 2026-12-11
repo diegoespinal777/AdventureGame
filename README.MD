@@ -13,14 +13,12 @@ Bonus feature: a `MAP` command that draws the explored part of the dungeon.
 
 ## Clone, restore, build, test, and run
 
-```cmd
-git clone https://github.com/<your-username>/AdventureGame.git
+git clone https://github.com/diegoespinal777/AdventureGame.git
 cd AdventureGame
 dotnet restore
 dotnet build
 dotnet test
 dotnet run --project src/AdventureGame
-```
 
 The same build and test steps run automatically on every push through GitHub Actions
 (`.github/workflows/dotnet.yml`).
@@ -38,17 +36,17 @@ AdventureGame/
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `GO <direction>` | Move NORTH, SOUTH, EAST, or WEST |
-| `LOOK` | Describe the current room |
+| Command                       | Description                                      |
+| ----------------------------- | ------------------------------------------------ |
+| `GO <direction>`              | Move NORTH, SOUTH, EAST, or WEST                 |
+| `LOOK`                        | Describe the current room                        |
 | `TAKE <item>` / `DROP <item>` | Move an item between the room and your inventory |
-| `INVENTORY` | List carried items |
-| `USE <item> [ON <target>]` | Use a carried item (Lamp, Potion, Weapon) |
-| `OPEN <object>` | Open a door or the treasure chest |
-| `INTERACT <object>` | Interact with a mechanism (Lever) |
-| `MAP` | **Bonus:** draw the explored dungeon |
-| `QUIT` | End the game |
+| `INVENTORY`                   | List carried items                               |
+| `USE <item> [ON <target>]`    | Use a carried item (Lamp, Potion, Weapon)        |
+| `OPEN <object>`               | Open a door or the treasure chest                |
+| `INTERACT <object>`           | Interact with a mechanism (Lever)                |
+| `MAP`                         | **Bonus:** draw the explored dungeon             |
+| `QUIT`                        | End the game                                     |
 
 Commands are case-insensitive and object names may have several words.
 
@@ -162,14 +160,14 @@ QUIT
 
 ### Run 3+ — Fatal outcomes (separate runs)
 
-| GDD | Commands | Expected |
-| --- | --- | --- |
-| 9.2 unavailable action | `GO EAST`, `GO NORTH`, `DROP MICROPHONE` | Grue defeat before normal feedback |
-| 9.2 otherwise successful action | `GO EAST`, `GO NORTH`, `TAKE BRASS TOKEN` | Grue defeat; token is not taken |
-| 9.2 wrong exit | `GO EAST`, `GO NORTH`, `GO WEST` | Grue defeat before movement |
-| 9.3 Goblin defeat | `GO EAST`, `TAKE LAMP`, `USE LAMP`, `GO NORTH`, `TAKE IRON KEY`, `GO SOUTH`, `OPEN IRON DOOR`, `GO EAST`, `INTERACT LEVER`, `GO NORTH`, `GO EAST`, `GO EAST` | Wounded, then Defeated; game ends |
-| 9.6 QUIT in light | `QUIT` | Normal exit |
-| 9.6 QUIT in darkness | `GO EAST`, `GO NORTH`, `QUIT` | Normal exit, no Grue |
+| GDD                             | Commands                                                                                                                                                     | Expected                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| 9.2 unavailable action          | `GO EAST`, `GO NORTH`, `DROP MICROPHONE`                                                                                                                     | Grue defeat before normal feedback |
+| 9.2 otherwise successful action | `GO EAST`, `GO NORTH`, `TAKE BRASS TOKEN`                                                                                                                    | Grue defeat; token is not taken    |
+| 9.2 wrong exit                  | `GO EAST`, `GO NORTH`, `GO WEST`                                                                                                                             | Grue defeat before movement        |
+| 9.3 Goblin defeat               | `GO EAST`, `TAKE LAMP`, `USE LAMP`, `GO NORTH`, `TAKE IRON KEY`, `GO SOUTH`, `OPEN IRON DOOR`, `GO EAST`, `INTERACT LEVER`, `GO NORTH`, `GO EAST`, `GO EAST` | Wounded, then Defeated; game ends  |
+| 9.6 QUIT in light               | `QUIT`                                                                                                                                                       | Normal exit                        |
+| 9.6 QUIT in darkness            | `GO EAST`, `GO NORTH`, `QUIT`                                                                                                                                | Normal exit, no Grue               |
 
 ## Git history
 

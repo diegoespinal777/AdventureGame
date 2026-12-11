@@ -29,7 +29,7 @@ public class CommandDispatchTests
 		Room entrance = new Room("Entrance", "A lit entrance.");
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		entrance.Connect(EAST, gallery);
-		Item coin = new Item("Old Coin", "A worn coin.");
+		Item coin = new BasicItem("Old Coin", "A worn coin.");
 		gallery.PlaceItem(coin);
 		Player player = new Player(entrance);
 

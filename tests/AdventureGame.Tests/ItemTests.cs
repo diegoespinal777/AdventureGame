@@ -5,8 +5,8 @@ public class ItemTests
 	[Fact]
 	public void Constructor_CreatesDistinctObjectsWithEqualNames()
 	{
-		Item first = new Item("Old Coin", "A tarnished coin.");
-		Item second = new Item("Old Coin", "A tarnished coin.");
+		Item first = new BasicItem("Old Coin", "A tarnished coin.");
+		Item second = new BasicItem("Old Coin", "A tarnished coin.");
 
 		Assert.Equal(first.Name, second.Name);
 		Assert.Equal(first.Description, second.Description);
@@ -19,15 +19,15 @@ public class ItemTests
 	[InlineData("  ")]
 	public void Constructor_RejectsBlankNames(string? name)
 	{
-		Assert.Throws<ArgumentException>(() => new Item(name!, "A collectible."));
+		Assert.Throws<ArgumentException>(() => new BasicItem(name!, "A collectible."));
 	}
 
 	[Fact]
 	public void Room_StoresOriginalReferencesAndRejectsDuplicatePlacement()
 	{
 		var (_, gallery, _) = RoomTests.CreateDungeon();
-		Item coin = new Item("Old Coin", "A tarnished coin.");
-		Item ring = new Item("Copper Ring", "A copper ring.");
+		Item coin = new BasicItem("Old Coin", "A tarnished coin.");
+		Item ring = new BasicItem("Copper Ring", "A copper ring.");
 
 		gallery.PlaceItem(coin);
 		gallery.PlaceItem(ring);
@@ -44,7 +44,7 @@ public class ItemTests
 	public void PublicCollectionViews_RejectDirectAdditions()
 	{
 		var (_, gallery, _) = RoomTests.CreateDungeon();
-		Item coin = new Item("Old Coin", "A tarnished coin.");
+		Item coin = new BasicItem("Old Coin", "A tarnished coin.");
 		Player player = new Player(gallery);
 		IList<Item> roomView = (IList<Item>)gallery.Items;
 		IList<Item> inventoryView = (IList<Item>)player.Inventory;

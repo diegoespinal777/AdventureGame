@@ -10,7 +10,7 @@ public class ItemUseTests
 	{
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		Lamp lamp = new Lamp("Lamp", "An oil lamp.");
-		Item coin = new Item("Old Coin", "A worn coin.");
+		Item coin = new BasicItem("Old Coin", "A worn coin.");
 		gallery.PlaceItem(lamp);
 		gallery.PlaceItem(coin);
 		Player player = new Player(gallery);
@@ -63,7 +63,7 @@ public class ItemUseTests
 		Goblin goblin = new Goblin("Goblin", Room.EAST);
 		workshop.PlaceGoblin(goblin);
 		Potion potion = new Potion("Potion", "A healing vial.");
-		Item coin = new Item("Old Coin", "A worn coin.");
+		Item coin = new BasicItem("Old Coin", "A worn coin.");
 		workshop.PlaceItem(potion);
 		workshop.PlaceItem(coin);
 		Player player = new Player(workshop);

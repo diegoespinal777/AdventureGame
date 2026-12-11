@@ -7,9 +7,9 @@ public class TakeTests
 	private static (Room Gallery, Room Archive, Player Player, Item Coin, Item Ring, Item Token) CreateScenario()
 	{
 		var (entrance, gallery, archive) = RoomTests.CreateDungeon();
-		Item coin = new Item("Old Coin", "A tarnished coin.");
-		Item ring = new Item("Copper Ring", "A copper ring.");
-		Item token = new Item("Brass Token", "A brass token.");
+		Item coin = new BasicItem("Old Coin", "A tarnished coin.");
+		Item ring = new BasicItem("Copper Ring", "A copper ring.");
+		Item token = new BasicItem("Brass Token", "A brass token.");
 		gallery.PlaceItem(coin);
 		gallery.PlaceItem(ring);
 		archive.PlaceItem(token);
@@ -38,8 +38,8 @@ public class TakeTests
 	public void TryTake_WithMatchingNamesTransfersTheFirstReference()
 	{
 		var (_, gallery, _) = RoomTests.CreateDungeon();
-		Item firstCoin = new Item("Old Coin", "The first coin.");
-		Item secondCoin = new Item("Old Coin", "The second coin.");
+		Item firstCoin = new BasicItem("Old Coin", "The first coin.");
+		Item secondCoin = new BasicItem("Old Coin", "The second coin.");
 		gallery.PlaceItem(firstCoin);
 		gallery.PlaceItem(secondCoin);
 		Player player = new Player(gallery);

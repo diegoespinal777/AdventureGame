@@ -11,9 +11,9 @@ public class TreasureChestTests
 	public void Chest_BeginsLockedWithContainedTreasureAndRejectsLookalikeKey()
 	{
 		Room hall = new Room("Inner Hall", "A lit hall.");
-		Item key = new Item("Chest Key", "The correct key.");
-		Item lookalike = new Item("Chest Key", "A different key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item key = new BasicItem("Chest Key", "The correct key.");
+		Item lookalike = new BasicItem("Chest Key", "A different key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", key, treasure);
 		hall.PlaceChest(chest);
 		hall.PlaceItem(lookalike);
@@ -39,8 +39,8 @@ public class TreasureChestTests
 	public void Chest_OpeningReleasesSameItemOnceAndTakeMovesItToPlayer()
 	{
 		Room hall = new Room("Inner Hall", "A lit hall.");
-		Item key = new Item("Chest Key", "The correct key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item key = new BasicItem("Chest Key", "The correct key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", key, treasure);
 		hall.PlaceChest(chest);
 		hall.PlaceItem(key);
@@ -74,8 +74,8 @@ public class TreasureChestTests
 		Room hall = new Room("Inner Hall", "A lit hall.");
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		hall.Connect(Room.WEST, gallery);
-		Item key = new Item("Chest Key", "The correct key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item key = new BasicItem("Chest Key", "The correct key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", key, treasure);
 		hall.PlaceItem(key);
 		hall.PlaceChest(chest);
@@ -96,10 +96,10 @@ public class TreasureChestTests
 	public void Room_RejectsDuplicateChestPlacement()
 	{
 		Room hall = new Room("Inner Hall", "A lit hall.");
-		Item key = new Item("Chest Key", "The correct key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item key = new BasicItem("Chest Key", "The correct key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", key, treasure);
-		TreasureChest second = new TreasureChest("Second Chest", key, new Item("Gem", "A gem."));
+		TreasureChest second = new TreasureChest("Second Chest", key, new BasicItem("Gem", "A gem."));
 
 		hall.PlaceChest(chest);
 		Assert.Throws<InvalidOperationException>(() => hall.PlaceChest(chest));
@@ -113,7 +113,7 @@ public class TreasureChestTests
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		Room storage = new Room("Storage", "A lit storeroom.");
 		gallery.Connect(Room.EAST, storage);
-		Item ironKey = new Item("Iron Key", "The compatible key.");
+		Item ironKey = new BasicItem("Iron Key", "The compatible key.");
 		Door door = new Door("Iron Door", ironKey);
 		gallery.AttachDoor(Room.EAST, door);
 		gallery.PlaceItem(ironKey);
@@ -128,8 +128,8 @@ public class TreasureChestTests
 		Assert.True(player.TryMove(Room.EAST, out _));
 		Assert.Same(storage, player.CurrentRoom);
 
-		Item chestKey = new Item("Chest Key", "The correct key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item chestKey = new BasicItem("Chest Key", "The correct key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", chestKey, treasure);
 		storage.PlaceChest(chest);
 		Assert.Same(chest, storage.FindOpenable("treasure chest"));
@@ -140,8 +140,8 @@ public class TreasureChestTests
 	public void VictoryCondition_RequiresTheDesignatedTreasureReference()
 	{
 		Room hall = new Room("Inner Hall", "A lit hall.");
-		Item objective = new Item("Treasure", "The actual objective.");
-		Item lookalike = new Item("Treasure", "A replica.");
+		Item objective = new BasicItem("Treasure", "The actual objective.");
+		Item lookalike = new BasicItem("Treasure", "A replica.");
 		hall.PlaceItem(lookalike);
 		Player player = new Player(hall);
 
@@ -155,8 +155,8 @@ public class TreasureChestTests
 	public void Chest_IsHiddenInUnlitRoomAndDoesNotEnterItemCollection()
 	{
 		Room darkVault = new Room("Dark Vault", "A sealed underground vault.", false);
-		Item key = new Item("Chest Key", "The correct key.");
-		Item treasure = new Item("Treasure", "The objective.");
+		Item key = new BasicItem("Chest Key", "The correct key.");
+		Item treasure = new BasicItem("Treasure", "The objective.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", key, treasure);
 		darkVault.PlaceItem(key);
 		darkVault.PlaceChest(chest);

@@ -11,8 +11,8 @@ public class DoorTests
 	public void TryOpen_RequiresExactCarriedKeyAndDoesNotConsumeIt()
 	{
 		Room gallery = new Room("Gallery", "A lit gallery.");
-		Item key = new Item("Iron Key", "The compatible key.");
-		Item lookalike = new Item("Iron Key", "A different key.");
+		Item key = new BasicItem("Iron Key", "The compatible key.");
+		Item lookalike = new BasicItem("Iron Key", "A different key.");
 		Door door = new Door("Iron Door", key);
 		Player player = new Player(gallery);
 
@@ -90,7 +90,7 @@ public class DoorTests
 		Room storage = new Room("Storage", "A lit storeroom.");
 		entrance.Connect(Room.EAST, gallery);
 		gallery.Connect(Room.EAST, storage);
-		Item key = new Item("Iron Key", "The compatible key.");
+		Item key = new BasicItem("Iron Key", "The compatible key.");
 		Door door = new Door("Iron Door", key);
 		gallery.AttachDoor(Room.EAST, door);
 		gallery.PlaceItem(key);
@@ -131,7 +131,7 @@ public class DoorTests
 		Room archive = new Room("Archive", "A dark archive.", false);
 		gallery.Connect(Room.EAST, storage);
 		gallery.Connect(Room.NORTH, archive);
-		Item key = new Item("Iron Key", "A cold iron key.");
+		Item key = new BasicItem("Iron Key", "A cold iron key.");
 		Door door = new Door("Iron Door", key);
 		gallery.AttachDoor(Room.EAST, door);
 		archive.PlaceItem(key);

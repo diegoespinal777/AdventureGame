@@ -42,7 +42,7 @@ public class LampTests
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		Room archive = new Room("Archive", "A dark archive.", false);
 		gallery.Connect(Room.NORTH, archive);
-		archive.PlaceItem(new Item("Brass Token", "A heavy brass token."));
+		archive.PlaceItem(new BasicItem("Brass Token", "A heavy brass token."));
 		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp.");
 		gallery.PlaceItem(lamp);
 		Player player = new Player(gallery);

@@ -29,9 +29,9 @@ public class Program
 		Room workshop = new Room("Workshop", "A quiet workshop lined with tools and benches.");
 		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 
-		Item oldCoin = new Item("Old Coin", "A tarnished coin stamped with a forgotten crest.");
-		Item copperRing = new Item("Copper Ring", "A small ring with a dull copper finish.");
-		Item brassToken = new Item("Brass Token", "A square brass token etched with a small tower.");
+		Item oldCoin = new BasicItem("Old Coin", "A tarnished coin stamped with a forgotten crest.");
+		Item copperRing = new BasicItem("Copper Ring", "A small ring with a dull copper finish.");
+		Item brassToken = new BasicItem("Brass Token", "A square brass token etched with a small tower.");
 
 		gallery.PlaceItem(oldCoin);
 		gallery.PlaceItem(copperRing);
@@ -40,7 +40,7 @@ public class Program
 		Lamp lamp = new Lamp("Lamp", "A sturdy oil lamp with a metal switch.");
 		gallery.PlaceItem(lamp);
 
-		Item ironKey = new Item("Iron Key", "A cold iron key with a square bow.");
+		Item ironKey = new BasicItem("Iron Key", "A cold iron key with a square bow.");
 		Door ironDoor = new Door("Iron Door", ironKey);
 
 		archive.PlaceItem(ironKey);
@@ -49,7 +49,7 @@ public class Program
 		Door woodenDoor = new Door("Wooden Door");
 		storage.AttachDoor(EAST, woodenDoor);
 
-		Item rustyShield = new Item("Rusty Shield", "A dented shield covered in rust.");
+		Item rustyShield = new BasicItem("Rusty Shield", "A dented shield covered in rust.");
 		armory.PlaceItem(rustyShield);
 
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
@@ -66,8 +66,8 @@ public class Program
 		storage.PlaceItem(weapon);
 		workshop.PlaceItem(potion);
 
-		Item chestKey = new Item("Chest Key", "A small brass key with a carved handle.");
-		Item treasure = new Item("Treasure", "An ornate golden relic worth the journey.");
+		Item chestKey = new BasicItem("Chest Key", "A small brass key with a carved handle.");
+		Item treasure = new BasicItem("Treasure", "An ornate golden relic worth the journey.");
 		TreasureChest chest = new TreasureChest("Treasure Chest", chestKey, treasure);
 
 		innerHall.PlaceItem(chestKey);

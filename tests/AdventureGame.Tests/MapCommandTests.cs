@@ -44,7 +44,7 @@ public class MapCommandTests
 		entrance.Connect(Room.EAST, gallery);
 		gallery.Connect(Room.NORTH, archive);
 		gallery.Connect(Room.EAST, storage);
-		gallery.AttachDoor(Room.EAST, new Door("Iron Door", new Item("Iron Key", "A key.")));
+		gallery.AttachDoor(Room.EAST, new Door("Iron Door", new BasicItem("Iron Key", "A key.")));
 		Player player = new Player(entrance);
 		Assert.True(player.TryMove(Room.EAST, out _));
 

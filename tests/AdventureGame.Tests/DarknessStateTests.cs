@@ -9,7 +9,7 @@ public class DarknessStateTests
 	{
 		Room gallery = new Room("Gallery", "A long gallery.");
 		Room archive = new Room("Archive", "A dusty archive.", false);
-		Item token = new Item("Brass Token", "A square token.");
+		Item token = new BasicItem("Brass Token", "A square token.");
 		archive.PlaceItem(token);
 
 		Assert.True(gallery.IsLit);
